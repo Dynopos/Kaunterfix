@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="KaunterFix · Fix & Train">
+<meta property="og:description" content="Pasang software POS pada hardware anda sendiri, uji dan latih staf.">
+<meta property="og:image" content="assets/kaunter-depan.webp">
+<meta name="theme-color" content="#0c0809">
+<title>KaunterFix · Fix &amp; Train | Servis POS Malaysia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="KaunterFix pasang software POS pada komputer, printer dan scanner yang anda beli sendiri, uji semuanya dan latih staf anda guna kaunter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: dark shop-counter ground, maroon "t" accent from the logo, one thermal-receipt section as the signature moment */
+:root{
+  --ink:#0c0809;          /* page ground, matches logo black */
+  --panel:#170f12;        /* raised surfaces */
+  --line:#ffffff1a;
+  --text:#f6eff1;
+  --muted:#bfaeb4;
+  --maroon:#9b1c3f;       /* logo accent */
+  --maroon-hi:#d63a63;    /* accent on dark text use */
+  --paper:#f4f1ec;        /* thermal paper */
+  --paper-ink:#232023;
+  --wa:#1f9d57;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --gut-l:max(16px,env(safe-area-inset-left,0px));
+  --gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+a{color:inherit}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+p{margin:0;color:var(--muted)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+section{scroll-margin-top:80px}
+.band{padding-block:96px}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--maroon-hi);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--maroon)}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;font-stretch:88%;line-height:1.04;letter-spacing:-.02em;margin-top:16px}
+.acc{color:var(--maroon-hi)}
+.lede{font-size:18px;max-width:58ch;margin-top:18px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px/1 var(--f-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#23b263}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--maroon-hi)}
+.btn svg{width:18px;height:18px;flex:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--maroon-hi);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.brand img{height:30px;width:auto;mix-blend-mode:lighten}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:44px;height:40px;font-size:20px;cursor:pointer}
+
+/* hero */
+.hero{padding-block:72px 88px;background:radial-gradient(60% 70% at 85% 40%,#4a0f22 0%,transparent 70%),var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero-grid>*{min-width:0}
+h1{font-size:clamp(44px,6.4vw,88px);font-weight:900;font-stretch:80%;line-height:.95;letter-spacing:-.025em;margin-top:22px;text-transform:uppercase}
+h1 .acc{display:block}
+.hero p.lede{margin-top:24px}
+.market{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.market span{font:500 13px/1.3 var(--f-body);color:var(--muted);max-width:16ch}
+.market ul{list-style:none;margin:0;padding:0;display:flex;gap:10px}
+.market li{width:52px;height:52px;border-radius:12px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.market li.dark{background:#000}
+.market img{width:100%;height:100%;object-fit:contain}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.photo{position:relative}
+.photo .main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 40px 80px #0009}
+.photo .inset{position:absolute;width:38%;right:-18px;bottom:-30px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:4px solid var(--panel);box-shadow:0 20px 40px #000b}
+.photo .stamp{position:absolute;top:16px;left:16px;font:600 11px/1 var(--f-mono);letter-spacing:.14em;background:var(--ink);border:1px solid var(--maroon);color:var(--text);padding:9px 12px;border-radius:8px}
+
+/* problems */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .tag{font:600 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--maroon-hi);text-transform:uppercase}
+.card h3{font-size:24px;font-weight:750;font-stretch:90%;line-height:1.15}
+.card .fix{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);color:var(--text);font-size:15px}
+.card .fix b{color:var(--maroon-hi);font-weight:600}
+
+/* receipt process */
+.proc{background:linear-gradient(180deg,var(--ink),#140b0f)}
+.proc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.proc-grid>*{min-width:0}
+.printer{position:relative;max-width:420px;margin:0 auto;width:100%}
+.printer .slot{height:26px;border-radius:12px 12px 4px 4px;background:#26191e;border:1px solid var(--line);position:relative;z-index:2}
+.printer .slot::after{content:"";position:absolute;left:8%;right:8%;bottom:6px;height:4px;border-radius:4px;background:#050304}
+.receipt{background:var(--paper);color:var(--paper-ink);font:13px/1.55 var(--f-mono);padding:26px 24px 34px;margin:-6px 18px 0;position:relative;
+  --zig:linear-gradient(135deg,var(--paper) 50%,transparent 50%),linear-gradient(-135deg,var(--paper) 50%,transparent 50%);
+  box-shadow:0 30px 60px #0008;animation:feed 1.6s cubic-bezier(.2,.7,.2,1) both}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--zig);background-size:14px 14px;background-position:left top}
+.receipt .c{text-align:center}
+.receipt .logo-r{font:800 22px/1 var(--f-display);font-stretch:85%;letter-spacing:-.01em}
+.receipt .logo-r i{font-style:normal;color:var(--maroon)}
+.receipt hr{border:0;border-top:1px dashed #9a9296;margin:14px 0}
+.receipt .row{display:flex;justify-content:space-between;gap:12px}
+.receipt .step{margin:12px 0}
+.receipt .step b{display:flex;justify-content:space-between;font-weight:600}
+.receipt .step span{display:block;color:#5a5357;font-size:12px;padding-left:2ch}
+.receipt .total{font-weight:600;font-size:15px}
+.receipt .bar{height:42px;margin:16px auto 6px;width:80%;background:repeating-linear-gradient(90deg,var(--paper-ink) 0 2px,transparent 2px 4px,var(--paper-ink) 4px 5px,transparent 5px 8px,var(--paper-ink) 8px 11px,transparent 11px 12px)}
+@keyframes feed{from{transform:translateY(-60%);clip-path:inset(60% 0 0 0)}to{transform:none;clip-path:inset(-20px 0 -20px 0)}}
+.checklist{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:2px;border-top:1px solid var(--line)}
+.checklist li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.checklist li>*{min-width:0}
+.checklist b{font:600 13px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--text)}
+.checklist span{color:var(--muted);font-size:15px}
+
+/* demo */
+.demo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.demo-grid>*{min-width:0}
+.phone{width:min(100%,320px);margin:0 auto;border-radius:30px;padding:10px;background:#1d1317;border:1px solid var(--line);box-shadow:0 30px 70px #6a0f2b40}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;object-fit:cover}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:56px}
+.gallery figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.gallery figure:first-child img{aspect-ratio:auto}
+.gallery .tall img{object-fit:contain;background:#1b1216}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:#0c0809d9;padding:8px 10px;border-radius:6px}
+.client{margin-top:22px;font-size:15px}
+.client b{color:var(--text);font-weight:600}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.compare .card.hl{border-color:var(--maroon);background:linear-gradient(160deg,#2a1019,var(--panel) 60%)}
+.compare ul{margin:4px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:6px}
+.compare a{color:var(--maroon-hi)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.faq-grid>*{min-width:0}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--f-mono);color:var(--maroon-hi);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;max-width:62ch}
+
+/* form */
+.cta{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:56px clamp(20px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+.cta>*{min-width:0}
+.cta::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,#6b112e88,transparent);pointer-events:none}
+.contact{margin-top:28px;display:grid;gap:6px}
+.contact .num{font:700 28px/1.1 var(--f-display);font-stretch:85%;color:var(--text);user-select:all}
+.contact small{color:var(--muted)}
+form{display:grid;gap:14px;position:relative}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--text)}
+input,select,textarea{width:100%;background:var(--ink);color:var(--text);border:1px solid #ffffff2e;border-radius:10px;padding:12px 14px;font:15px/1.4 var(--f-body)}
+textarea{resize:vertical;min-height:96px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>*{min-width:0}
+.sent{border:1px solid var(--wa);background:#1f9d5714;border-radius:12px;padding:16px;display:grid;gap:12px}
+.sent p{color:var(--text);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding-block:36px 110px;font-size:13px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot img{height:22px;width:auto;mix-blend-mode:lighten}
+.foot small{display:block;max-width:60ch;margin-top:8px}
+
+.float{position:fixed;z-index:25;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 12px 30px #0009;border-radius:999px}
+
+@media (max-width:900px){
+  .hero-grid,.proc-grid,.demo-grid,.faq-grid,.cta{grid-template-columns:1fr}
+  .photo{margin-top:8px}
+  .photo .inset{right:-6px}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery figure:first-child{grid-column:span 2;grid-row:auto}
+  .gallery figure:first-child img{aspect-ratio:4/3}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--gut-r) 16px var(--gut-l)}
+  .links a{padding:12px 0;font-size:16px}
+  .links.open{display:flex}
+  .menu{display:block}
+  .nav .btn{display:none}
+  .band{padding-block:72px}
+}
+@media (max-width:560px){
+  .compare,.two{grid-template-columns:1fr}
+  .checklist li{grid-template-columns:1fr;gap:4px}
+  .actions .btn{flex:1 1 100%}
+  .receipt{margin:-6px 6px 0;padding:22px 16px 30px;font-size:12px}
+  .gallery{grid-template-columns:1fr}
+  .gallery figure:first-child{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="KaunterFix, ke atas"><img src="assets/logo.webp" alt="KaunterFix" width="300" height="42"></a>
+    <nav class="links" id="links" aria-label="Utama">
+      <a href="#servis">Servis</a>
+      <a href="#proses">Cara kerja</a>
+      <a href="#hasil">Hasil sebenar</a>
+      <a href="#faq">Soalan lazim</a>
+    </nav>
+    <a class="btn btn-wa wa" href="https://wa.me/60148484288" target="_blank" rel="noopener">WhatsApp kami</a>
+    <button class="menu" id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Servis POS · Fix &amp; Train</div>
+        <h1>Anda beli hardware. <span class="acc">Kami Fix &amp; Train.</span></h1>
+        <p class="lede">Dah ada komputer, printer resit atau scanner sendiri? Kami semak keserasian, pasang software POS yang sesuai, uji setiap peralatan dan ajar staf anda guna kaunter dari ambil order sampai cetak resit.</p>
+        <div class="market">
+          <ul aria-label="Tempat pelanggan biasa beli hardware">
+            <li><img src="assets/shopee.webp" alt="Shopee" width="52" height="52"></li>
+            <li class="dark"><img src="assets/tiktok.webp" alt="TikTok Shop" width="52" height="52"></li>
+            <li><img src="assets/pinduoduo.webp" alt="Pinduoduo" width="52" height="52"></li>
+          </ul>
+          <span>Beli di mana-mana. Kami jadikan ia kaunter yang berfungsi.</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-wa wa" href="https://wa.me/60148484288" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>Semak peralatan saya</a>
+          <a class="btn btn-ghost" href="#hasil">Lihat pemasangan sebenar</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img class="main" src="assets/kaunter-depan.webp" alt="Terminal POS, laci duit dan printer resit di kaunter restoran" width="1400" height="1050">
+        <span class="stamp">PEMASANGAN SEBENAR</span>
+        <img class="inset" src="assets/paparan-pelanggan.webp" alt="Terminal POS dua skrin dengan paparan pelanggan" width="1400" height="1050" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="servis" class="band">
+    <div class="wrap">
+      <div class="eyebrow">Untuk peniaga yang</div>
+      <h2>Tak perlu beli semua <span class="acc">dari awal.</span></h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Hardware sendiri</span>
+          <h3>Dah beli peralatan online, tapi tak tahu nak mula?</h3>
+          <p>PC, printer thermal, laci duit atau scanner dari Shopee, TikTok Shop atau Pinduoduo masih dalam kotak.</p>
+          <p class="fix"><b>Kami:</b> semak model, pasang, sambung dan uji semuanya.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Sistem tak sesuai</span>
+          <h3>POS sedia ada tak ikut cara kedai anda berjalan?</h3>
+          <p>Menu susah diubah, resit tak keluar betul, staf keliru di waktu puncak.</p>
+          <p class="fix"><b>Kami:</b> bantu beralih ke software yang sesuai dengan aliran kerja anda.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Kos renewal</span>
+          <h3>Yuran langganan bulanan makin membebankan?</h3>
+          <p>Bayar setiap bulan untuk sistem yang hanya guna fungsi asas.</p>
+          <p class="fix"><b>Kami:</b> cadangkan pilihan bayaran sekali dan guna semula hardware yang serasi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proses" class="band proc">
+    <div class="wrap proc-grid">
+      <div>
+        <div class="eyebrow">Cara kerja</div>
+        <h2>Empat langkah, <span class="acc">satu kaunter siap.</span></h2>
+        <p class="lede">Sebut harga hanya diberi selepas kami tahu apa yang anda ada. Ini yang kami semak sebelum mula:</p>
+        <ul class="checklist">
+          <li><b>KOMPUTER</b><span>PC Windows, all-in-one Android atau tablet. Kami semak spesifikasi dan sistem operasi.</span></li>
+          <li><b>PRINTER RESIT</b><span>Printer thermal 58mm atau 80mm, sambungan USB, LAN atau Bluetooth.</span></li>
+          <li><b>LACI DUIT</b><span>Dibuka automatik melalui printer (port RJ11) bila transaksi tunai.</span></li>
+          <li><b>SCANNER</b><span>Barcode scanner USB untuk kedai runcit dan retail.</span></li>
+          <li><b>PAPARAN PELANGGAN</b><span>Skrin kedua untuk pelanggan lihat item dan jumlah bayaran.</span></li>
+        </ul>
+      </div>
+      <div class="printer" aria-label="Proses servis dalam bentuk resit">
+        <div class="slot" aria-hidden="true"></div>
+        <div class="receipt">
+          <div class="c">
+            <div class="logo-r">Kaun<i>t</i>erFix</div>
+            <div>Fix &amp; Train · Servis POS</div>
+            <div>Tel: 014-848 4288</div>
+          </div>
+          <hr>
+          <div class="row"><span>Order</span><span>#KF-0001</span></div>
+          <div class="row"><span>Jenis</span><span>Dine in / Retail</span></div>
+          <hr>
+          <div class="step"><b><span>01 Hantar gambar</span><span>✓</span></b><span>Model PC, printer &amp; scanner melalui WhatsApp</span></div>
+          <div class="step"><b><span>02 Semak &amp; quote</span><span>✓</span></b><span>Semakan keserasian, sebut harga ikut skop</span></div>
+          <div class="step"><b><span>03 Fix &amp; test</span><span>✓</span></b><span>Pasang software, uji printer, laci &amp; scanner</span></div>
+          <div class="step"><b><span>04 Train</span><span>✓</span></b><span>Latih staf ambil order, bayaran &amp; cetak resit</span></div>
+          <hr>
+          <div class="row total"><span>STATUS</span><span>KAUNTER SEDIA</span></div>
+          <hr>
+          <div class="c">Terima kasih. Sila datang lagi.</div>
+          <div class="bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hasil" class="band">
+    <div class="wrap">
+      <div class="demo-grid">
+        <div>
+          <div class="eyebrow">Hasil sebenar</div>
+          <h2>Bukan sekadar janji. <span class="acc">Ini kaunter yang kami siapkan.</span></h2>
+          <p class="lede">Terminal POS, laci duit, printer resit dan paparan pelanggan, dipasang dan diuji di kaunter restoran yang beroperasi setiap hari.</p>
+          <p class="client">Pelanggan: <b>Mama Winda Tom Yam &amp; Mamak Rojak Pasembur</b></p>
+          <div class="actions">
+            <a class="btn btn-wa wa" href="https://wa.me/60148484288" target="_blank" rel="noopener">Saya nak kaunter macam ini</a>
+          </div>
+        </div>
+        <div class="phone">
+          <video controls playsinline muted preload="metadata" poster="assets/demo-poster.webp" width="1080" height="1920">
+            <source src="assets/demo.mp4" type="video/mp4">
+            Pelayar anda tidak menyokong video.
+          </video>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/kaunter-depan.webp" alt="Terminal POS 15 inci dengan laci duit dan printer resit" loading="lazy" width="1400" height="1050"><figcaption>Terminal POS</figcaption></figure>
+        <figure><img src="assets/kaunter-sisi.webp" alt="Kaunter dengan POS dua skrin dan QR DuitNow" loading="lazy" width="1280" height="960"><figcaption>Dua skrin</figcaption></figure>
+        <figure class="tall"><img src="assets/resit.webp" alt="Resit bercetak dari printer thermal" loading="lazy" width="900" height="1200"><figcaption>Resit sebenar</figcaption></figure>
+        <figure><img src="assets/kaunter-dekat.webp" alt="Paparan pelanggan menghadap kaunter" loading="lazy" width="1280" height="960"><figcaption>Paparan pelanggan</figcaption></figure>
+        <figure><img src="assets/paparan-pelanggan.webp" alt="Sudut kaunter dengan printer dan rak" loading="lazy" width="1400" height="1050"><figcaption>Siap guna</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band proc" id="beza">
+    <div class="wrap">
+      <div class="eyebrow">Pilih ikut keperluan</div>
+      <h2>KaunterFix atau pakej penuh?</h2>
+      <div class="compare">
+        <article class="card hl">
+          <span class="tag">KaunterFix</span>
+          <h3>Anda sudah ada hardware</h3>
+          <ul>
+            <li>Guna peralatan yang anda beli sendiri</li>
+            <li>Semakan keserasian sebelum sebut harga</li>
+            <li>Pasang software, uji dan latih staf</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">DynoPOS</span>
+          <h3>Anda mahu set lengkap</h3>
+          <ul>
+            <li>Pakej POS lengkap dengan hardware</li>
+            <li>Sesuai untuk kedai baru buka</li>
+            <li>Lihat pakej di <a href="https://dynopos.my" target="_blank" rel="noopener">dynopos.my</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="eyebrow">Soalan lazim</div>
+        <h2>Apa yang anda <span class="acc">perlu tahu.</span></h2>
+      </div>
+      <div>
+        <details><summary>Adakah semua komputer dan printer boleh digunakan?</summary><p>Tidak semestinya. Kami semak model, spesifikasi, sistem operasi dan jenis sambungan dahulu. Kalau ada yang tak serasi, kami beritahu sebelum anda bayar apa-apa.</p></details>
+        <details><summary>Berapa kos pemasangan?</summary><p>Sebut harga diberi selepas semakan peralatan dan skop kerja. Hantar gambar peralatan melalui WhatsApp untuk mula.</p></details>
+        <details><summary>Adakah staf akan diajar?</summary><p>Ya. Latihan asas penggunaan POS termasuk dalam servis pemasangan standard. Latihan tambahan boleh disebut harga berasingan.</p></details>
+        <details><summary>Boleh pindah data dari sistem lama?</summary><p>Bergantung pada akses data dan format sistem lama. Kerja pemindahan data dinilai dan disebut harga berasingan.</p></details>
+        <details><summary>Bagaimana dengan sokongan selepas pemasangan?</summary><p>Skop bantuan diterangkan dalam sebut harga. Kerja baharu seperti printer gantian, latihan tambahan atau cawangan baharu mungkin dikenakan caj berasingan.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="semak" class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <div class="eyebrow">Mula di sini</div>
+          <h2>Jom semak peralatan anda.</h2>
+          <p class="lede">Isi tiga maklumat ringkas. Kami sediakan mesej WhatsApp untuk anda hantar, kemudian lampirkan gambar peralatan dalam chat.</p>
+          <div class="contact">
+            <small>WhatsApp / telefon</small>
+            <span class="num">014-848 4288</span>
+          </div>
+        </div>
+        <form id="check" novalidate>
+          <div class="two">
+            <label for="f-bisnes">Jenis bisnes
+              <select id="f-bisnes" name="bisnes" required>
+                <option>Restoran / F&amp;B</option>
+                <option>Kedai runcit / Retail</option>
+                <option>Kafe / Gerai</option>
+                <option>Lain-lain</option>
+              </select>
+            </label>
+            <label for="f-lokasi">Lokasi kedai
+              <input id="f-lokasi" name="lokasi" placeholder="Contoh: Puchong" value="">
+            </label>
+          </div>
+          <label for="f-model">Peralatan atau masalah
+            <textarea id="f-model" name="model" rows="3" placeholder="Contoh: PC Windows 10, printer thermal 80mm USB, laci duit. Sistem lama selalu hang."></textarea>
+          </label>
+          <button class="btn btn-wa" type="submit">Sediakan mesej WhatsApp</button>
+          <div class="sent" id="sent" hidden>
+            <p>Mesej anda sudah siap. Tekan butang di bawah untuk buka WhatsApp dan hantar.</p>
+            <a class="btn btn-wa" id="sentLink" href="https://wa.me/60148484288" target="_blank" rel="noopener">Buka WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/logo.webp" alt="KaunterFix" width="157" height="22">
+      <small>© 2026 KaunterFix · Fix &amp; Train. Logo Shopee, TikTok Shop dan Pinduoduo menunjukkan tempat pelanggan biasa membeli peralatan, bukan kerjasama rasmi.</small>
+    </div>
+    <div>014-848 4288</div>
+  </div>
+</footer>
+
+<a class="btn btn-wa float wa" href="https://wa.me/60148484288" target="_blank" rel="noopener" aria-label="WhatsApp KaunterFix"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>WhatsApp</a>
+
+<script>
+(function(){
+  var NUM='60148484288';
+  var wa=function(t){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(t)};
+  document.querySelectorAll('a.wa').forEach(function(a){a.href=wa('Hai KaunterFix, saya nak semak keserasian peralatan POS saya.')});
+  var m=document.getElementById('menu'),l=document.getElementById('links');
+  m.addEventListener('click',function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',String(o))});
+  l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){l.classList.remove('open');m.setAttribute('aria-expanded','false')})});
+  var f=document.getElementById('check'),sent=document.getElementById('sent'),link=document.getElementById('sentLink');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var msg='Hai KaunterFix, saya nak semak peralatan POS.\nJenis bisnes: '+d.get('bisnes')+'\nLokasi: '+(d.get('lokasi')||'-')+'\nPeralatan / masalah: '+(d.get('model')||'-');
+    link.href=wa(msg);
+    sent.hidden=false;
+    link.focus();
+  });
+})();
+</script>
+
+</body>
+</html>
